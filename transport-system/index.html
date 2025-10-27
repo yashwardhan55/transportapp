@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Transport System — Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-auth">
+  <header class="topbar small">
+    <div class="brand">
+      <img src="assets/images/logo.png" alt="logo" class="logo-small" onerror="this.style.display='none'">
+      <div>
+        <h1 class="title small-title">College Transport</h1>
+        <p class="subtitle">Login as Student or Admin</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <h2>Sign in</h2>
+      <p class="muted">Choose role and enter details (this is a demo — authentication is simulated).</p>
+
+      <form id="loginForm" class="form" onsubmit="return false;">
+        <label>
+          <span>Role</span>
+          <select id="roleSelect" required>
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Email / Roll No</span>
+          <input id="userId" type="text" placeholder="you@college.edu or roll no" required>
+        </label>
+
+        <label>
+          <span>Password</span>
+          <input id="password" type="password" placeholder="password" required>
+        </label>
+
+        <div class="form-row">
+          <button id="loginBtn" class="btn">Sign In</button>
+          <button id="demoStudent" class="btn ghost" title="Quick demo student">Demo Student</button>
+        </div>
+
+        <p class="note">Tip: Use "Demo Student" to quickly explore student UI.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer small">
+    <p>College Transport • Frontend Demo</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // small bindings for quick demo
+    document.getElementById('demoStudent').addEventListener('click', function(e){
+      e.preventDefault();
+      sessionStorage.setItem('role','student');
+      sessionStorage.setItem('userId','PIET24CS187');
+      window.location.href = 'student.html';
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', function(){
+      const role = document.getElementById('roleSelect').value;
+      const id = document.getElementById('userId').value.trim();
+      if(!id){ alert('Enter Email or Roll No'); return; }
+      sessionStorage.setItem('role', role);
+      sessionStorage.setItem('userId', id);
+      if(role === 'student') window.location.href = 'student.html';
+      else window.location.href = 'admin.html';
+    });
+
+    // initialize sample data if first time
+    window.addEventListener('load', function(){ initSampleData(); });
+  </script>
+</body>
+</html>

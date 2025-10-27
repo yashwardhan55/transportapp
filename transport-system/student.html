@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Dashboard - Transport</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-dashboard">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/images/logo.png" alt="logo" class="logo" onerror="this.style.display='none'">
+      <div>
+        <h1 class="title">Student Dashboard</h1>
+        <p class="subtitle" id="welcomeSub">Welcome, Student</p>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <a class="link" href="index.html" id="homeLink">Home</a>
+      <button id="logoutBtn" class="btn small">Logout</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <ul class="menu">
+        <li><a href="#" class="active" data-tab="overview">Overview</a></li>
+        <li><a href="#" data-tab="apply">Apply for Bus Service</a></li>
+        <li><a href="#" data-tab="remove">Request Removal</a></li>
+        <li><a href="#" data-tab="info">My Bus & Driver Info</a></li>
+        <li><a href="#" data-tab="history">My Applications</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <!-- OVERVIEW -->
+      <section class="card tab" id="overview">
+        <h3>Quick Overview</h3>
+        <div class="grid two">
+          <div class="card small">
+            <h4>Assigned Bus</h4>
+            <p id="assignedBus">—</p>
+            <p id="assignedRoute"></p>
+          </div>
+          <div class="card small">
+            <h4>Pass Status</h4>
+            <p class="status paid" id="passStatus">—</p>
+            <p id="passExpiry"></p>
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px">Announcements</h3>
+        <ul id="annList" class="announcements"></ul>
+      </section>
+
+      <!-- APPLY -->
+      <section class="card tab" id="apply" style="display:none">
+        <h3>Apply for Bus Service</h3>
+        <p>Fill this form to request a new bus service (or to register for a seat).</p>
+        <form id="applyForm" onsubmit="return false;">
+          <label><span>Full Name</span><input id="apply_name" required></label>
+          <label><span>Roll No / ID</span><input id="apply_roll" required></label>
+          <label><span>Preferred Route</span>
+            <select id="apply_route"></select>
+          </label>
+          <label><span>Reason / Notes</span><textarea id="apply_notes" rows="3"></textarea></label>
+          <div class="form-row">
+            <button id="applySubmit" class="btn">Submit Application</button>
+            <button id="applyReset" class="btn ghost">Reset</button>
+          </div>
+          <p class="note">Application will show under Admin → Requests. This demo stores data in your browser only.</p>
+        </form>
+      </section>
+
+      <!-- REMOVE -->
+      <section class="card tab" id="remove" style="display:none">
+        <h3>Request Removal of Bus Service</h3>
+        <p>Use this form if you want to discontinue using the assigned bus service.</p>
+        <form id="removeForm" onsubmit="return false;">
+          <label><span>Full Name</span><input id="remove_name" required></label>
+          <label><span>Roll No / ID</span><input id="remove_roll" required></label>
+          <label><span>Current Bus No</span><input id="remove_bus" required></label>
+          <label><span>Reason</span><textarea id="remove_reason" rows="3"></textarea></label>
+          <div class="form-row">
+            <button id="removeSubmit" class="btn">Submit Removal Request</button>
+            <button id="removeReset" class="btn ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- INFO -->
+      <section class="card tab" id="info" style="display:none">
+        <h3>My Bus & Driver Info</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Field</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td>Bus No</td><td id="info_bus">—</td></tr>
+              <tr><td>Route</td><td id="info_route">—</td></tr>
+              <tr><td>Driver</td><td id="info_driver">—</td></tr>
+              <tr><td>Driver Contact</td><td id="info_driver_contact">—</td></tr>
+              <tr><td>ETA</td><td id="info_eta">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="card tab" id="history" style="display:none">
+        <h3>My Applications</h3>
+        <div id="myAppsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>College Transport • Contact: +91 98765 43210</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // student page initialization
+    ensureRole('student');
+    bindStudentUI();
+  </script>
+</body>
+</html>

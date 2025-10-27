@@ -1,0 +1,153 @@
+/* Modern College Theme - Blue & White
+   css/style.css
+*/
+
+:root{
+  --bg:#f7fbff;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#0b63d4;
+  --primary-600:#0a56b4;
+  --accent:#0b77ff;
+  --success:#10b981;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --glass: rgba(11,99,212,0.06);
+  --radius:12px;
+  --text:#0f172a;
+  --max-width:1100px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: 15px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg, var(--bg), #eef6ff 60%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 28px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+  border-bottom:1px solid rgba(11,99,212,0.06);
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(6px);
+}
+.topbar.small{padding:10px 18px}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--glass);display:block}
+.logo-small{width:36px;height:36px;border-radius:8px}
+.title{margin:0;font-size:1.05rem;font-weight:700}
+.small-title{font-size:1rem}
+.subtitle{margin:0;font-size:0.85rem;color:var(--muted)}
+.top-actions{display:flex;gap:10px;align-items:center}
+.link{color:var(--primary-600);text-decoration:none;padding:6px 8px;border-radius:8px}
+.link:hover{text-decoration:underline}
+
+/* Buttons */
+.btn{
+  display:inline-block;
+  background:var(--primary);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  border: none;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:transparent;color:var(--primary);box-shadow:none;border:1px solid rgba(11,99,212,0.12)}
+.btn.small{padding:8px 10px;font-size:.9rem;border-radius:8px}
+.btn.big{padding:12px 20px;font-size:1.05rem}
+.btn.tiny{padding:6px 8px;font-size:.8rem;border-radius:8px}
+.btn.ghost.small{padding:6px 8px}
+
+/* Layout */
+.container{max-width:var(--max-width);margin:32px auto;padding:0 20px}
+.home .hero{background:linear-gradient(180deg,#ffffff,#f2f9ff);padding:36px;border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.cta-row{display:flex;gap:12px;margin-top:6px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+.small{padding:12px}
+.file-tree{background:#f3f8ff;padding:12px;border-radius:8px;color:var(--muted);overflow:auto}
+
+/* Auth */
+.auth-container{display:flex;align-items:center;justify-content:center;padding:48px 20px}
+.auth-card{width:100%;max-width:480px;background:var(--card);padding:22px;border-radius:16px;box-shadow:var(--shadow)}
+.form label{display:block;margin:12px 0}
+.form span{display:block;font-weight:600;margin-bottom:6px}
+.form input, .form select, .form textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:#fbfdff}
+.form-row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+/* Dashboard layout */
+.layout{display:grid;grid-template-columns:250px 1fr;gap:20px;max-width:var(--max-width);margin:20px auto;padding:0 20px}
+.sidebar{position:sticky;top:86px;height:calc(100vh - 110px)}
+.menu{list-style:none;padding:0;margin:0;background:transparent;border-radius:12px}
+.menu li{margin:6px 0}
+.menu a{display:block;padding:10px 12px;border-radius:10px;color:var(--primary-600);text-decoration:none;font-weight:600}
+.menu a.active{background:linear-gradient(90deg,var(--glass),rgba(11,99,212,0.04));color:var(--primary)}
+.main{min-height:60vh}
+
+/* Grid helper */
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.stat{padding:18px;text-align:center}
+.stat .big{font-size:2rem;font-weight:800;margin:6px 0}
+.warn{color:var(--warn)}
+
+/* Table */
+.table-wrap{overflow:auto;border-radius:10px}
+.table{width:100%;border-collapse:collapse;background:var(--card)}
+.table thead th{background:#f3f8ff;padding:10px;text-align:left}
+.table td, .table th{padding:10px;border-bottom:1px solid rgba(15,23,42,0.04)}
+
+/* small components */
+.status.paid{color:var(--success);font-weight:700}
+.status.unpaid{color:var(--danger);font-weight:700}
+.announcements{list-style:disc;padding-left:18px}
+.requests{list-style:none;padding-left:0}
+.actions-row{display:flex;gap:10px;align-items:center;margin-top:12px}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,20,40,0.36);z-index:200;padding:20px;
+}
+.modal-content{width:100%;max-width:520px;padding:16px}
+
+/* Footer */
+.footer{max-width:var(--max-width);margin:30px auto;padding:10px 20px;color:var(--muted);font-size:.95rem;text-align:center}
+
+/* small screens */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr; padding-bottom:40px}
+  .sidebar{position:relative;top:0;height:auto}
+  .brand .title{font-size:1rem}
+  .grid.two{grid-template-columns:1fr}
+  .grid.three{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .topbar{padding:10px}
+  .container{margin:16px auto}
+  .logo{display:none}
+  .title{font-size:1rem}
+  .modal-content{max-width:95%}
+}
